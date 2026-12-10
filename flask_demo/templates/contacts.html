@@ -1,0 +1,71 @@
+{# The ADSE 2501 site's contacts page #}
+{# Inherit the code form the base template #}
+{% extends 'base.html' %}
+
+{# Specify the page title #}
+{% block page_title %} Contacts {% endblock page_title %}
+
+{% block embed_style_or_script %}
+<style>
+    .error
+    {
+        display:block;
+        color:#f00;
+        font-size: 0.9em;
+        margin-top: 5px;
+    }
+</style>
+{% endblock embed_style_or_script %}
+
+{% block page_heading %} Welcome to the ADSE2501 contacts page {% endblock page_heading %}
+
+{% block page_content %}
+    <h2>Some dummy text in the page body section!!</h2>
+    {# TODO: add contact details #}
+    <p>Need assistance? Would like to give us a holla? Message us below:</p>
+    <form method="post" name="frmContacts" id="frmContacts" accept-charset="UTF-8" action="">
+        {{ form.hidden_tag() }} {# Our site's CRSF token #}
+        <fieldset>
+            <legend>Enquiry Details</legend>
+            <!-- name field -->
+            <p>
+                {{ form.txtNames.label }}
+                <span class="required-field">*</span>: <br/>
+                {{ form.txtNames() }}
+
+                {# Error handling for the names field #}
+                {% for error in form.txtNames.errors %}
+                    <span class="error">{{ error }}</span>
+                {% endfor %}
+            </p>
+            <!-- email field -->
+            <p>
+                {{ form.txtEmail.label }}
+                <span class="required-field">*</span>: <br/>
+                {{ form.txtEmail() }}
+
+                {# Error handling for the email field #}
+                {% for error in form.txtEmail.errors %}
+                    <span class="error">{{ error }}</span>
+                {% endfor %}
+            </p>
+            <!-- message/enquiry field -->
+            <p>
+                {{ form.txaMessage.label }}
+                <span class="required-field">*</span>: <br/>
+                {{ form.txaMessage() }}
+
+                {# Error handling for the message/enquiry field #}
+                {% for error in form.txaMessage.errors %}
+                    <span class="error">{{ error }}</span>
+                {% endfor %}
+            </p>
+            <!-- submit button -->
+            <p>
+                {{ form.btnSubmit(id="btnSubmit") }}
+            </p>
+        </fieldset>
+
+    </form>
+{% endblock page_content %}
+

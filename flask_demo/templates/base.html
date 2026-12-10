@@ -1,0 +1,42 @@
+{#
+---------------------------------------------------------------------
+This is our site's template that will be used to create all other
+pages using Python inheritance.
+---------------------------------------------------------------------
+#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ADSE2501 Flask - {% block page_title %} {% endblock page_title %}</title>
+
+    {# Optional styles and/or scripts #}
+    {% block embed_style_or_script %} {% endblock embed_style_or_script %}
+
+    <!-- Link to the main stylesheet -->
+    <link rel="stylesheet" href="../static/css/main1.css"/>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('index') }}">Home</a> </li>
+            <!-- Add links to the about and product pages -->
+            <li><a href="{{ url_for('contact') }}">Contacts</a> </li>
+        </ul>
+    </nav>
+    <div id="container">
+        <h1 class="page-heading">{% block page_heading %} {% endblock page_heading %}</h1>
+        {# template block for the page content #}
+        {% block page_content %} {% endblock page_content %}
+        <footer class="page-footer">
+            ADSE 2501 Copyright &copy; 2025 -
+            <span id="currYear">
+                <script defer>
+                    document.getElementById("currYear").innerHTML =
+                        new Date().getFullYear();
+                </script>
+            </span>
+        </footer>
+    </div>
+</body>
+</html>
